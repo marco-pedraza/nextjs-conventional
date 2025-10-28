@@ -1,6 +1,7 @@
 # Next.js Monorepo (Conventional Commits + CI/CD)
 
 Repo base listo para:
+
 - ✅ Conventional Commits (commitlint + husky)
 - ✅ PRs con template y reglas sugeridas
 - ✅ Releases automáticos con semantic-release
@@ -38,6 +39,7 @@ feature/*  →  develop  →  main
 
 Crea **Environments** en GitHub: `Sandbox`, `PreRelease`, `Production` (Settings → Environments).  
 Define secretos por entorno (ejemplos):
+
 - `SANDBOX_TOKEN`
 - `PRERELEASE_TOKEN`
 - `PRODUCTION_TOKEN`
@@ -50,17 +52,12 @@ Los workflows usan esos entornos con `environment:` y pueden requerir aprobacion
 
 Ejemplos: `feat(ui): add navbar`, `fix(api): handle 500`, `chore(ci): update workflow`.
 
-Instala hooks (una sola vez, localmente):
-```bash
-npm i
-npx husky install
-```
-
 ---
 
 ## 🧾 Releases (semantic-release)
 
 `semantic-release` calcula la versión (major/minor/patch) según tus commits y genera:
+
 - Tag `vX.Y.Z`
 - Release en GitHub
 - Actualiza `CHANGELOG.md`
@@ -76,6 +73,7 @@ El workflow `ci.yml` compila y corre lint/tests en cada PR hacia `develop` o `ma
 ## 🐳 Docker
 
 Construir y correr localmente:
+
 ```bash
 docker build -t next-app .
 docker run -p 3000:3000 next-app
