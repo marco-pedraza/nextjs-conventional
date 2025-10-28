@@ -1,0 +1,21 @@
+name: Deploy Sandbox
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    environment: Sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to Sandbox
+        run: npm run deploy:sandbox
+        env:
+          SANDBOX_TOKEN: ${{ secrets.SANDBOX_TOKEN }}

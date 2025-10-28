@@ -1,0 +1,22 @@
+name: Deploy PreRelease
+on:
+  push:
+    branches: [main]
+
+jobs:
+  prerelease:
+    if: "!startsWith(github.ref, 'refs/tags/')"
+    runs-on: ubuntu-latest
+    environment: PreRelease
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to PreRelease
+        run: npm run deploy:prerelease
+        env:
+          PRERELEASE_TOKEN: ${{ secrets.PRERELEASE_TOKEN }}

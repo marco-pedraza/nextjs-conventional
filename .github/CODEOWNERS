@@ -1,0 +1,4 @@
+# Cuando agregues equipos/usuarios, GitHub asignará reviewers automáticamente en PRs
+# Ejemplo:
+# @tu-org/frontend-team  /src/*
+# @tu-usuario            /
